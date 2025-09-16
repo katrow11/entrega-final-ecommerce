@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>{{product.title}}</h1>
+  <p>{{product.description}}</p>
+  <p>Precio: S/{{product.price}}</p>
+  <p>Categoría: {{product.category}}</p>
+  <p>Stock: {{product.stock}}</p>
+
+  <a href="/views/carts/add/{{product.id}}">Agregar 1 al carrito</a>
+  <br/><br/>
+  <a href="/products">Volver a lista</a>
+</body>
+</html>

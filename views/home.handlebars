@@ -1,15 +1,573 @@
-<h1>Productos (Home)</h1>
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>Productos</h1>
 
-{{#if products.length}}
-  {{#each products}}
-    <div class="card">
-      <div><strong>{{this.title}}</strong> — ${{this.price}} (id: {{this.id}})</div>
-      <div>Stock: {{this.stock}} · Cat: {{this.category}}</div>
-      <div>{{this.description}}</div>
-    </div>
-  {{/each}}
-{{else}}
-  <p><i>Sin productos…</i></p>
-{{/if}}
+  <form id="filters" method="get" action="/products">
+    <label>Limit: <input name="limit" value="{{currentLimit}}"></label>
+    <label>Query (category:Ropa or status:true): <input name="query" value="{{currentQuery}}"></label>
+    <label>Sort:
+      <select name="sort">
+        <option value="" {{#unless currentSort}}selected{{/unless}}>--</option>
+        <option value="asc" {{#if (eq currentSort "asc")}}selected{{/if}}>Precio ↑</option>
+        <option value="desc" {{#if (eq currentSort "desc")}}selected{{/if}}>Precio ↓</option>
+      </select>
+    </label>
+    <button type="submit">Aplicar</button>
+  </form>
 
-<p>Usa los endpoints HTTP (Postman) y recarga la página para ver cambios aquí.</p>
+  <ul>
+    {{#each payload}}
+      <li>
+        <strong>{{this.title}}</strong> — S/{{this.price}} — {{this.category}} — Stock: {{this.stock}}
+        <br/>
+        <a href="/products/{{this.id}}">Ver detalle</a> |
+        <a href="/views/carts/add/{{this.id}}">Agregar al carrito</a>
+      </li>
+    {{/each}}
+  </ul>
+
+  <nav>
+    {{#if hasPrevPage}}<a href="{{prevLink}}">Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a href="{{nextLink}}">Siguiente</a>{{/if}}
+  </nav>
+</body>
+</html>
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>Productos</h1>
+
+  <form id="filters" method="get" action="/products">
+    <label>Limit: <input name="limit" value="{{currentLimit}}"></label>
+    <label>Query (category:Ropa or status:true): <input name="query" value="{{currentQuery}}"></label>
+    <label>Sort:
+      <select name="sort">
+        <option value="" {{#unless currentSort}}selected{{/unless}}>--</option>
+        <option value="asc" {{#if (eq currentSort "asc")}}selected{{/if}}>Precio ↑</option>
+        <option value="desc" {{#if (eq currentSort "desc")}}selected{{/if}}>Precio ↓</option>
+      </select>
+    </label>
+    <button type="submit">Aplicar</button>
+  </form>
+
+  <ul>
+    {{#each payload}}
+      <li>
+        <strong>{{this.title}}</strong> — S/{{this.price}} — {{this.category}} — Stock: {{this.stock}}
+        <br/>
+        <a href="/products/{{this.id}}">Ver detalle</a> |
+        <a href="/views/carts/add/{{this.id}}">Agregar al carrito</a>
+      </li>
+    {{/each}}
+  </ul>
+
+  <nav>
+    {{#if hasPrevPage}}<a href="{{prevLink}}">Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a href="{{nextLink}}">Siguiente</a>{{/if}}
+  </nav>
+</body>
+</html>
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>Productos</h1>
+
+  <form id="filters" method="get" action="/products">
+    <label>Limit: <input name="limit" value="{{currentLimit}}"></label>
+    <label>Query (category:Ropa or status:true): <input name="query" value="{{currentQuery}}"></label>
+    <label>Sort:
+      <select name="sort">
+        <option value="" {{#unless currentSort}}selected{{/unless}}>--</option>
+        <option value="asc" {{#if (eq currentSort "asc")}}selected{{/if}}>Precio ↑</option>
+        <option value="desc" {{#if (eq currentSort "desc")}}selected{{/if}}>Precio ↓</option>
+      </select>
+    </label>
+    <button type="submit">Aplicar</button>
+  </form>
+
+  <ul>
+    {{#each payload}}
+      <li>
+        <strong>{{this.title}}</strong> — S/{{this.price}} — {{this.category}} — Stock: {{this.stock}}
+        <br/>
+        <a href="/products/{{this.id}}">Ver detalle</a> |
+        <a href="/views/carts/add/{{this.id}}">Agregar al carrito</a>
+      </li>
+    {{/each}}
+  </ul>
+
+  <nav>
+    {{#if hasPrevPage}}<a href="{{prevLink}}">Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a href="{{nextLink}}">Siguiente</a>{{/if}}
+  </nav>
+</body>
+</html>
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>Productos</h1>
+
+  <form id="filters" method="get" action="/products">
+    <label>Limit: <input name="limit" value="{{currentLimit}}"></label>
+    <label>Query (category:Ropa or status:true): <input name="query" value="{{currentQuery}}"></label>
+    <label>Sort:
+      <select name="sort">
+        <option value="" {{#unless currentSort}}selected{{/unless}}>--</option>
+        <option value="asc" {{#if (eq currentSort "asc")}}selected{{/if}}>Precio ↑</option>
+        <option value="desc" {{#if (eq currentSort "desc")}}selected{{/if}}>Precio ↓</option>
+      </select>
+    </label>
+    <button type="submit">Aplicar</button>
+  </form>
+
+  <ul>
+    {{#each payload}}
+      <li>
+        <strong>{{this.title}}</strong> — S/{{this.price}} — {{this.category}} — Stock: {{this.stock}}
+        <br/>
+        <a href="/products/{{this.id}}">Ver detalle</a> |
+        <a href="/views/carts/add/{{this.id}}">Agregar al carrito</a>
+      </li>
+    {{/each}}
+  </ul>
+
+  <nav>
+    {{#if hasPrevPage}}<a href="{{prevLink}}">Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a href="{{nextLink}}">Siguiente</a>{{/if}}
+  </nav>
+</body>
+</html>
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>Productos</h1>
+
+  <form id="filters" method="get" action="/products">
+    <label>Limit: <input name="limit" value="{{currentLimit}}"></label>
+    <label>Query (category:Ropa or status:true): <input name="query" value="{{currentQuery}}"></label>
+    <label>Sort:
+      <select name="sort">
+        <option value="" {{#unless currentSort}}selected{{/unless}}>--</option>
+        <option value="asc" {{#if (eq currentSort "asc")}}selected{{/if}}>Precio ↑</option>
+        <option value="desc" {{#if (eq currentSort "desc")}}selected{{/if}}>Precio ↓</option>
+      </select>
+    </label>
+    <button type="submit">Aplicar</button>
+  </form>
+
+  <ul>
+    {{#each payload}}
+      <li>
+        <strong>{{this.title}}</strong> — S/{{this.price}} — {{this.category}} — Stock: {{this.stock}}
+        <br/>
+        <a href="/products/{{this.id}}">Ver detalle</a> |
+        <a href="/views/carts/add/{{this.id}}">Agregar al carrito</a>
+      </li>
+    {{/each}}
+  </ul>
+
+  <nav>
+    {{#if hasPrevPage}}<a href="{{prevLink}}">Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a href="{{nextLink}}">Siguiente</a>{{/if}}
+  </nav>
+</body>
+</html>
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>Productos</h1>
+
+  <form id="filters" method="get" action="/products">
+    <label>Limit: <input name="limit" value="{{currentLimit}}"></label>
+    <label>Query (category:Ropa or status:true): <input name="query" value="{{currentQuery}}"></label>
+    <label>Sort:
+      <select name="sort">
+        <option value="" {{#unless currentSort}}selected{{/unless}}>--</option>
+        <option value="asc" {{#if (eq currentSort "asc")}}selected{{/if}}>Precio ↑</option>
+        <option value="desc" {{#if (eq currentSort "desc")}}selected{{/if}}>Precio ↓</option>
+      </select>
+    </label>
+    <button type="submit">Aplicar</button>
+  </form>
+
+  <ul>
+    {{#each payload}}
+      <li>
+        <strong>{{this.title}}</strong> — S/{{this.price}} — {{this.category}} — Stock: {{this.stock}}
+        <br/>
+        <a href="/products/{{this.id}}">Ver detalle</a> |
+        <a href="/views/carts/add/{{this.id}}">Agregar al carrito</a>
+      </li>
+    {{/each}}
+  </ul>
+
+  <nav>
+    {{#if hasPrevPage}}<a href="{{prevLink}}">Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a href="{{nextLink}}">Siguiente</a>{{/if}}
+  </nav>
+</body>
+</html>
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>Productos</h1>
+
+  <form id="filters" method="get" action="/products">
+    <label>Limit: <input name="limit" value="{{currentLimit}}"></label>
+    <label>Query (category:Ropa or status:true): <input name="query" value="{{currentQuery}}"></label>
+    <label>Sort:
+      <select name="sort">
+        <option value="" {{#unless currentSort}}selected{{/unless}}>--</option>
+        <option value="asc" {{#if (eq currentSort "asc")}}selected{{/if}}>Precio ↑</option>
+        <option value="desc" {{#if (eq currentSort "desc")}}selected{{/if}}>Precio ↓</option>
+      </select>
+    </label>
+    <button type="submit">Aplicar</button>
+  </form>
+
+  <ul>
+    {{#each payload}}
+      <li>
+        <strong>{{this.title}}</strong> — S/{{this.price}} — {{this.category}} — Stock: {{this.stock}}
+        <br/>
+        <a href="/products/{{this.id}}">Ver detalle</a> |
+        <a href="/views/carts/add/{{this.id}}">Agregar al carrito</a>
+      </li>
+    {{/each}}
+  </ul>
+
+  <nav>
+    {{#if hasPrevPage}}<a href="{{prevLink}}">Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a href="{{nextLink}}">Siguiente</a>{{/if}}
+  </nav>
+</body>
+</html>
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>Productos</h1>
+
+  <form id="filters" method="get" action="/products">
+    <label>Limit: <input name="limit" value="{{currentLimit}}"></label>
+    <label>Query (category:Ropa or status:true): <input name="query" value="{{currentQuery}}"></label>
+    <label>Sort:
+      <select name="sort">
+        <option value="" {{#unless currentSort}}selected{{/unless}}>--</option>
+        <option value="asc" {{#if (eq currentSort "asc")}}selected{{/if}}>Precio ↑</option>
+        <option value="desc" {{#if (eq currentSort "desc")}}selected{{/if}}>Precio ↓</option>
+      </select>
+    </label>
+    <button type="submit">Aplicar</button>
+  </form>
+
+  <ul>
+    {{#each payload}}
+      <li>
+        <strong>{{this.title}}</strong> — S/{{this.price}} — {{this.category}} — Stock: {{this.stock}}
+        <br/>
+        <a href="/products/{{this.id}}">Ver detalle</a> |
+        <a href="/views/carts/add/{{this.id}}">Agregar al carrito</a>
+      </li>
+    {{/each}}
+  </ul>
+
+  <nav>
+    {{#if hasPrevPage}}<a href="{{prevLink}}">Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a href="{{nextLink}}">Siguiente</a>{{/if}}
+  </nav>
+</body>
+</html>
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>Productos</h1>
+
+  <form id="filters" method="get" action="/products">
+    <label>Limit: <input name="limit" value="{{currentLimit}}"></label>
+    <label>Query (category:Ropa or status:true): <input name="query" value="{{currentQuery}}"></label>
+    <label>Sort:
+      <select name="sort">
+        <option value="" {{#unless currentSort}}selected{{/unless}}>--</option>
+        <option value="asc" {{#if (eq currentSort "asc")}}selected{{/if}}>Precio ↑</option>
+        <option value="desc" {{#if (eq currentSort "desc")}}selected{{/if}}>Precio ↓</option>
+      </select>
+    </label>
+    <button type="submit">Aplicar</button>
+  </form>
+
+  <ul>
+    {{#each payload}}
+      <li>
+        <strong>{{this.title}}</strong> — S/{{this.price}} — {{this.category}} — Stock: {{this.stock}}
+        <br/>
+        <a href="/products/{{this.id}}">Ver detalle</a> |
+        <a href="/views/carts/add/{{this.id}}">Agregar al carrito</a>
+      </li>
+    {{/each}}
+  </ul>
+
+  <nav>
+    {{#if hasPrevPage}}<a href="{{prevLink}}">Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a href="{{nextLink}}">Siguiente</a>{{/if}}
+  </nav>
+</body>
+</html>
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>Productos</h1>
+
+  <form id="filters" method="get" action="/products">
+    <label>Limit: <input name="limit" value="{{currentLimit}}"></label>
+    <label>Query (category:Ropa or status:true): <input name="query" value="{{currentQuery}}"></label>
+    <label>Sort:
+      <select name="sort">
+        <option value="" {{#unless currentSort}}selected{{/unless}}>--</option>
+        <option value="asc" {{#if (eq currentSort "asc")}}selected{{/if}}>Precio ↑</option>
+        <option value="desc" {{#if (eq currentSort "desc")}}selected{{/if}}>Precio ↓</option>
+      </select>
+    </label>
+    <button type="submit">Aplicar</button>
+  </form>
+
+  <ul>
+    {{#each payload}}
+      <li>
+        <strong>{{this.title}}</strong> — S/{{this.price}} — {{this.category}} — Stock: {{this.stock}}
+        <br/>
+        <a href="/products/{{this.id}}">Ver detalle</a> |
+        <a href="/views/carts/add/{{this.id}}">Agregar al carrito</a>
+      </li>
+    {{/each}}
+  </ul>
+
+  <nav>
+    {{#if hasPrevPage}}<a href="{{prevLink}}">Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a href="{{nextLink}}">Siguiente</a>{{/if}}
+  </nav>
+</body>
+</html>
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>Productos</h1>
+
+  <form id="filters" method="get" action="/products">
+    <label>Limit: <input name="limit" value="{{currentLimit}}"></label>
+    <label>Query (category:Ropa or status:true): <input name="query" value="{{currentQuery}}"></label>
+    <label>Sort:
+      <select name="sort">
+        <option value="" {{#unless currentSort}}selected{{/unless}}>--</option>
+        <option value="asc" {{#if (eq currentSort "asc")}}selected{{/if}}>Precio ↑</option>
+        <option value="desc" {{#if (eq currentSort "desc")}}selected{{/if}}>Precio ↓</option>
+      </select>
+    </label>
+    <button type="submit">Aplicar</button>
+  </form>
+
+  <ul>
+    {{#each payload}}
+      <li>
+        <strong>{{this.title}}</strong> — S/{{this.price}} — {{this.category}} — Stock: {{this.stock}}
+        <br/>
+        <a href="/products/{{this.id}}">Ver detalle</a> |
+        <a href="/views/carts/add/{{this.id}}">Agregar al carrito</a>
+      </li>
+    {{/each}}
+  </ul>
+
+  <nav>
+    {{#if hasPrevPage}}<a href="{{prevLink}}">Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a href="{{nextLink}}">Siguiente</a>{{/if}}
+  </nav>
+</body>
+</html>
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>Productos</h1>
+
+  <form id="filters" method="get" action="/products">
+    <label>Limit: <input name="limit" value="{{currentLimit}}"></label>
+    <label>Query (category:Ropa or status:true): <input name="query" value="{{currentQuery}}"></label>
+    <label>Sort:
+      <select name="sort">
+        <option value="" {{#unless currentSort}}selected{{/unless}}>--</option>
+        <option value="asc" {{#if (eq currentSort "asc")}}selected{{/if}}>Precio ↑</option>
+        <option value="desc" {{#if (eq currentSort "desc")}}selected{{/if}}>Precio ↓</option>
+      </select>
+    </label>
+    <button type="submit">Aplicar</button>
+  </form>
+
+  <ul>
+    {{#each payload}}
+      <li>
+        <strong>{{this.title}}</strong> — S/{{this.price}} — {{this.category}} — Stock: {{this.stock}}
+        <br/>
+        <a href="/products/{{this.id}}">Ver detalle</a> |
+        <a href="/views/carts/add/{{this.id}}">Agregar al carrito</a>
+      </li>
+    {{/each}}
+  </ul>
+
+  <nav>
+    {{#if hasPrevPage}}<a href="{{prevLink}}">Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a href="{{nextLink}}">Siguiente</a>{{/if}}
+  </nav>
+</body>
+</html>
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>Productos</h1>
+
+  <form id="filters" method="get" action="/products">
+    <label>Limit: <input name="limit" value="{{currentLimit}}"></label>
+    <label>Query (category:Ropa or status:true): <input name="query" value="{{currentQuery}}"></label>
+    <label>Sort:
+      <select name="sort">
+        <option value="" {{#unless currentSort}}selected{{/unless}}>--</option>
+        <option value="asc" {{#if (eq currentSort "asc")}}selected{{/if}}>Precio ↑</option>
+        <option value="desc" {{#if (eq currentSort "desc")}}selected{{/if}}>Precio ↓</option>
+      </select>
+    </label>
+    <button type="submit">Aplicar</button>
+  </form>
+
+  <ul>
+    {{#each payload}}
+      <li>
+        <strong>{{this.title}}</strong> — S/{{this.price}} — {{this.category}} — Stock: {{this.stock}}
+        <br/>
+        <a href="/products/{{this.id}}">Ver detalle</a> |
+        <a href="/views/carts/add/{{this.id}}">Agregar al carrito</a>
+      </li>
+    {{/each}}
+  </ul>
+
+  <nav>
+    {{#if hasPrevPage}}<a href="{{prevLink}}">Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a href="{{nextLink}}">Siguiente</a>{{/if}}
+  </nav>
+</body>
+</html>
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>Productos</h1>
+
+  <form id="filters" method="get" action="/products">
+    <label>Limit: <input name="limit" value="{{currentLimit}}"></label>
+    <label>Query (category:Ropa or status:true): <input name="query" value="{{currentQuery}}"></label>
+    <label>Sort:
+      <select name="sort">
+        <option value="" {{#unless currentSort}}selected{{/unless}}>--</option>
+        <option value="asc" {{#if (eq currentSort "asc")}}selected{{/if}}>Precio ↑</option>
+        <option value="desc" {{#if (eq currentSort "desc")}}selected{{/if}}>Precio ↓</option>
+      </select>
+    </label>
+    <button type="submit">Aplicar</button>
+  </form>
+
+  <ul>
+    {{#each payload}}
+      <li>
+        <strong>{{this.title}}</strong> — S/{{this.price}} — {{this.category}} — Stock: {{this.stock}}
+        <br/>
+        <a href="/products/{{this.id}}">Ver detalle</a> |
+        <a href="/views/carts/add/{{this.id}}">Agregar al carrito</a>
+      </li>
+    {{/each}}
+  </ul>
+
+  <nav>
+    {{#if hasPrevPage}}<a href="{{prevLink}}">Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a href="{{nextLink}}">Siguiente</a>{{/if}}
+  </nav>
+</body>
+</html>

@@ -10,6 +10,14 @@ const viewsRouter = require(path.join(__dirname, 'misrutas', 'views.router.js'))
 
 const ProductManager = require('./managers/ProductManager');
 
+// 🔹 Conexión a Mongo
+require('dotenv').config();
+const { connectMongo } = require('./db/mongo');
+
+(async () => {
+  await connectMongo(process.env.MONGO_URI || 'mongodb://localhost:27017/ecommerce');
+})();
+
 const app = express();
 const httpServer = createServer(app);
 const io = new Server(httpServer);
@@ -46,7 +54,11 @@ io.on('connection', async (socket) => {
   });
 });
 
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
 httpServer.listen(PORT, () => {
   console.log(`✅ Server on http://localhost:${PORT}`);
 });
+
+
+
+
